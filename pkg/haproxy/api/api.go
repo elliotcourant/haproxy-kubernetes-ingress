@@ -60,6 +60,7 @@ type HAProxyClient interface { //nolint:interfacebloat
 	DefaultsPushConfiguration(models.Defaults) error
 	ExecuteRaw(command string) (result string, err error)
 	Filter
+	CacheSection
 	FrontendCfgSnippetSet(frontendName string, value []string) error
 	FrontendCfgSnippetApply() error
 	FrontendCreate(frontend models.FrontendBase) error
@@ -151,6 +152,10 @@ type Filter interface {
 	FiltersGet(parentType, parentName string) (models.Filters, error)
 	FilterDeleteAll(parentType, parentName string) (err error)
 	FiltersReplace(parentType, parentName string, rules models.Filters) error
+}
+
+type CacheSection interface {
+	CacheCreateIfNotExist(cache models.Cache) error
 }
 
 type Capture interface {

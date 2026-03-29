@@ -110,6 +110,7 @@ func (a annImpl) Frontend(i *store.Ingress, r *rules.List, m maps.Maps) []Annota
 	reqAuth := ingress.NewReqAuth(r, i)
 	reqCapture := ingress.NewReqCapture(r)
 	resSetCORS := ingress.NewResSetCORS(r)
+	responseCache := ingress.NewResponseCache(r, i)
 	return []Annotation{
 		// Simple annoations
 		ingress.NewDenyList("deny-list", r, m),
@@ -143,6 +144,11 @@ func (a annImpl) Frontend(i *store.Ingress, r *rules.List, m maps.Maps) []Annota
 		resSetCORS.NewAnnotation("cors-max-age"),
 		resSetCORS.NewAnnotation("cors-allow-credentials"),
 		resSetCORS.NewAnnotation("cors-respond-to-options"),
+		// cache-enable must come before other cache annotations
+		responseCache.NewAnnotation("cache-enable"),
+		responseCache.NewAnnotation("cache-max-age"),
+		responseCache.NewAnnotation("cache-max-object-size"),
+		responseCache.NewAnnotation("cache-total-max-size"),
 	}
 }
 
@@ -282,4 +288,8 @@ var SpecificAnnotations = map[string]struct{}{
 	"cors-max-age":            {},
 	"cors-allow-credentials":  {},
 	"cors-respond-to-options": {},
+	"cache-enable":            {},
+	"cache-max-age":           {},
+	"cache-max-object-size":   {},
+	"cache-total-max-size":    {},
 }

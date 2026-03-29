@@ -126,6 +126,7 @@ func (r SectionRules) RefreshRules(client api.HAProxyClient) {
 			continue
 		}
 		client.FrontendRuleDeleteAll(feName)
+		logger.Error(client.FilterDeleteAll("frontend", feName))
 		// All rules are created with Index 0,
 		// Which means first rule inserted will be last in the list of HAProxy rules after iteration
 		// Thus iteration is done in reverse to preserve order between the defined rules in

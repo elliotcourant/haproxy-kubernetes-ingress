@@ -73,6 +73,10 @@ var DefaultValues = map[string]string{
 	"client-crt-optional":   "false",
 	"tls-alpn":              "h2,http/1.1",
 	"quic-alt-svc-max-age":  "60",
+	"cache-enable":          "false",
+	"cache-max-age":         "60s",
+	"cache-max-object-size": "4096",
+	"cache-total-max-size":  "4",
 }
 
 // GetValuesAndIndices retrieves values of a specific annotation from multiple annotations maps.
